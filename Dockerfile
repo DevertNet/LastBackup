@@ -1,11 +1,11 @@
-# 1) PHP-Abhaengigkeiten, 2) Frontend-Build (Parcel 2, Node 24 LTS), 3) PHP-Apache ohne Root auf Port 8080.
+# 1) PHP-Abhaengigkeiten, 2) Frontend-Build (Parcel 2, Node 26 LTS), 3) PHP-Apache ohne Root auf Port 8080.
 FROM composer:2 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --ignore-platform-reqs --optimize-autoloader
 
 # Build-Stage (Debian-Variante, damit die nativen Paket-Binaries von Parcel passen)
-FROM node:24-bookworm AS frontend
+FROM node:26-bookworm AS frontend
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
