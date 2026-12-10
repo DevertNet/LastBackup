@@ -19,7 +19,7 @@ As the tool is only used by me (so far), I have not made the e-mail address conf
 Feel free to write me an e-mail or create an issue if you want me to change it :)
 
 ## Requirements
-- Node.js >= 20 (Docker-Build nutzt Node 24 LTS)
+- Node.js >= 20 (Docker-Build nutzt Node 26 LTS)
 - PHP >= 8.4 mit ext-json
 - Composer 2
 
